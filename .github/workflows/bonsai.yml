@@ -1,0 +1,46 @@
+name: Sakura Bonsai Daily Update
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/bonsai.yml
+
+permissions:
+  contents: write
+
+concurrency: bonsai
+
+jobs:
+  bonsai:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Generate Sakura Bonsai
+        uses: GitOmii404/sakura-bonsai@v1
+        with:
+          user: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          output_dir: bonsai
+          theme: Tokoname
+          bg: transparent
+          scale: 0.75
+          frames: 64
+          fps: 10
+
+      - name: Commit and push the updated bonsai
+        shell: bash
+        run: |
+          git add bonsai/bonsai.gif
+          if git diff --cached --quiet; then
+            echo "The bonsai is unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "bonsai: nurture the daily bonsai"
+          git push --quiet
