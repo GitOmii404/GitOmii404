@@ -28,9 +28,9 @@ jobs:
           output_dir: bonsai
           theme: Tokoname
           bg: transparent
-          scale: 0.75
-          frames: 64
-          fps: 10
+        scale: 0.45
+frames: 100
+fps: 7
 
       - name: Commit and push the updated bonsai
         shell: bash
