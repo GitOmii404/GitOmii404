@@ -2,6 +2,7 @@ name: Sakura Bonsai Daily Update
 
 on:
   schedule:
+    # Runs daily just after midnight UTC (00:30 UTC)
     - cron: "30 0 * * *"
   workflow_dispatch:
   push:
@@ -26,11 +27,11 @@ jobs:
           user: ${{ github.repository_owner }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           output_dir: bonsai
-          theme: Tokoname
-          bg: transparent
-          scale: 0.45
-          frames: 100
-          fps: 7
+          theme: Tokoname     # Antique weathered Tokoname ceramic pot
+          bg: transparent     # Clean transparent background for GitHub light/dark mode
+          scale: 0.45         # Sharp 486x347 resolution under GitHub's 5 MB GIF limit
+          frames: 108         # Smooth 17.3s calm loop (~9.0s Santa + ~8.3s Grinch)
+          fps: 6
 
       - name: Commit and push the updated bonsai
         shell: bash
