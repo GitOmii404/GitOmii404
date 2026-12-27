@@ -27,11 +27,11 @@ jobs:
           user: ${{ github.repository_owner }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           output_dir: bonsai
-          theme: Tokoname     # Antique weathered Tokoname ceramic pot
-                bg: dark
-       scale: 1.0
-       frames: 270
-       fps: 5
+          theme: Tokoname
+          bg: dark
+          scale: 1.0
+          frames: 270
+          fps: 5
 
       - name: Commit and push the updated bonsai
         shell: bash
